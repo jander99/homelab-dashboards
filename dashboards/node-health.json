@@ -2837,7 +2837,7 @@
       },
       "targets": [
         {
-          "expr": "avg(DCGM_FI_DEV_GPU_UTIL)",
+          "expr": "avg((DCGM_FI_DEV_GPU_UTIL_RATIO * 100))",
           "refId": "A",
           "datasource": {
             "uid": "prometheus",
@@ -2905,7 +2905,7 @@
       },
       "targets": [
         {
-          "expr": "100 * sum(DCGM_FI_DEV_FB_USED) / (sum(DCGM_FI_DEV_FB_USED) + sum(DCGM_FI_DEV_FB_FREE))",
+          "expr": "100 * sum((DCGM_FI_DEV_FB_USED_BYTES / 1048576)) / (sum((DCGM_FI_DEV_FB_USED_BYTES / 1048576)) + sum((DCGM_FI_DEV_FB_FREE_BYTES / 1048576)))",
           "refId": "A",
           "datasource": {
             "uid": "prometheus",
@@ -2973,7 +2973,7 @@
       },
       "targets": [
         {
-          "expr": "max(DCGM_FI_DEV_GPU_TEMP)",
+          "expr": "max(DCGM_FI_DEV_GPU_TEMP_CELSIUS)",
           "refId": "A",
           "datasource": {
             "uid": "prometheus",
@@ -3039,7 +3039,7 @@
       },
       "targets": [
         {
-          "expr": "sum(DCGM_FI_DEV_POWER_USAGE)",
+          "expr": "sum(DCGM_FI_DEV_BOARD_POWER_WATTS)",
           "refId": "A",
           "datasource": {
             "uid": "prometheus",
@@ -3105,7 +3105,7 @@
       },
       "targets": [
         {
-          "expr": "avg(DCGM_FI_DEV_GPU_UTIL)",
+          "expr": "avg((DCGM_FI_DEV_GPU_UTIL_RATIO * 100))",
           "refId": "A",
           "datasource": {
             "uid": "prometheus",
@@ -3114,7 +3114,7 @@
           "legendFormat": "GPU"
         },
         {
-          "expr": "avg(DCGM_FI_DEV_ENC_UTIL)",
+          "expr": "avg((DCGM_FI_DEV_ENC_UTIL_RATIO * 100))",
           "refId": "B",
           "datasource": {
             "uid": "prometheus",
@@ -3123,7 +3123,7 @@
           "legendFormat": "NVENC"
         },
         {
-          "expr": "avg(DCGM_FI_DEV_DEC_UTIL)",
+          "expr": "avg((DCGM_FI_DEV_DEC_UTIL_RATIO * 100))",
           "refId": "C",
           "datasource": {
             "uid": "prometheus",
@@ -3188,7 +3188,7 @@
       },
       "targets": [
         {
-          "expr": "sum(DCGM_FI_DEV_FB_USED)*1048576",
+          "expr": "sum(DCGM_FI_DEV_FB_USED_BYTES)",
           "refId": "A",
           "datasource": {
             "uid": "prometheus",
@@ -3197,7 +3197,7 @@
           "legendFormat": "Used"
         },
         {
-          "expr": "sum(DCGM_FI_DEV_FB_FREE)*1048576",
+          "expr": "sum(DCGM_FI_DEV_FB_FREE_BYTES)",
           "refId": "B",
           "datasource": {
             "uid": "prometheus",
@@ -3261,7 +3261,7 @@
       },
       "targets": [
         {
-          "expr": "max(DCGM_FI_DEV_GPU_TEMP)",
+          "expr": "max(DCGM_FI_DEV_GPU_TEMP_CELSIUS)",
           "refId": "A",
           "datasource": {
             "uid": "prometheus",
@@ -3270,7 +3270,7 @@
           "legendFormat": "Temp C"
         },
         {
-          "expr": "sum(DCGM_FI_DEV_POWER_USAGE)",
+          "expr": "sum(DCGM_FI_DEV_BOARD_POWER_WATTS)",
           "refId": "B",
           "datasource": {
             "uid": "prometheus",

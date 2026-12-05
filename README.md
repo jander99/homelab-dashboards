@@ -51,7 +51,7 @@ Key exportarr series: `{app}_episode_*` / `radarr_movie_*` (total, downloaded, m
 |---|---|---|---|
 | `node_*` (incl. `node_hwmon_*`, `node_nvme_*`, `node_thermal_zone_*`) K3s node | `node-exporter` | 1m | node-health, homelab-overview |
 | `node_*` (incl. `node_hwmon_*`) Synology NAS | `synology-node-exporter` | 1m | node-health, homelab-overview |
-| `DCGM_FI_*` (NVIDIA GPU) | `kube-system-dcgm-exporter` (NOT `dcgm-exporter`) | 30s | gpu-monitoring, node-health |
+| `DCGM_FI_*` (NVIDIA GPU; 4.9+ names carry unit suffixes, ratios are 0-1) | `kube-system-dcgm-exporter` (NOT `dcgm-exporter`) | 30s | gpu-monitoring, node-health, tdarr-transcoding |
 | `smartctl_*` (disk SMART) | `prometheus-smartctl-exporter` | 1m | node-health |
 | `longhorn_*` | `longhorn-backend` | 1m | node-health |
 | `kopiur_*` (backup controller) | `kopiur-controller-metrics`, `kopiur-webhook` | 30s | no dashboard yet |
