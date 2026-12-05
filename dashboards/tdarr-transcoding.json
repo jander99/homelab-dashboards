@@ -1548,7 +1548,7 @@
       },
       "targets": [
         {
-          "expr": "max(DCGM_FI_DEV_ENC_UTIL{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max((DCGM_FI_DEV_ENC_UTIL_RATIO{exported_pod=~\"tdarr-node-.*\"} * 100))",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -1616,7 +1616,7 @@
       },
       "targets": [
         {
-          "expr": "max(DCGM_FI_DEV_DEC_UTIL{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max((DCGM_FI_DEV_DEC_UTIL_RATIO{exported_pod=~\"tdarr-node-.*\"} * 100))",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -1684,7 +1684,7 @@
       },
       "targets": [
         {
-          "expr": "100 * max(DCGM_FI_DEV_FB_USED{exported_pod=~\"tdarr-node-.*\"}) / (max(DCGM_FI_DEV_FB_USED{exported_pod=~\"tdarr-node-.*\"}) + max(DCGM_FI_DEV_FB_FREE{exported_pod=~\"tdarr-node-.*\"}))",
+          "expr": "100 * max((DCGM_FI_DEV_FB_USED_BYTES{exported_pod=~\"tdarr-node-.*\"} / 1048576)) / (max((DCGM_FI_DEV_FB_USED_BYTES{exported_pod=~\"tdarr-node-.*\"} / 1048576)) + max((DCGM_FI_DEV_FB_FREE_BYTES{exported_pod=~\"tdarr-node-.*\"} / 1048576)))",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -1752,7 +1752,7 @@
       },
       "targets": [
         {
-          "expr": "max(DCGM_FI_DEV_GPU_TEMP{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max(DCGM_FI_DEV_GPU_TEMP_CELSIUS{exported_pod=~\"tdarr-node-.*\"})",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -1820,7 +1820,7 @@
       },
       "targets": [
         {
-          "expr": "max(DCGM_FI_DEV_ENC_UTIL{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max((DCGM_FI_DEV_ENC_UTIL_RATIO{exported_pod=~\"tdarr-node-.*\"} * 100))",
           "refId": "A",
           "legendFormat": "NVENC",
           "datasource": {
@@ -1829,7 +1829,7 @@
           }
         },
         {
-          "expr": "max(DCGM_FI_DEV_DEC_UTIL{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max((DCGM_FI_DEV_DEC_UTIL_RATIO{exported_pod=~\"tdarr-node-.*\"} * 100))",
           "refId": "B",
           "legendFormat": "NVDEC",
           "datasource": {
@@ -1838,7 +1838,7 @@
           }
         },
         {
-          "expr": "max(DCGM_FI_DEV_GPU_UTIL{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max((DCGM_FI_DEV_GPU_UTIL_RATIO{exported_pod=~\"tdarr-node-.*\"} * 100))",
           "refId": "C",
           "legendFormat": "GPU core",
           "datasource": {
@@ -1909,7 +1909,7 @@
       },
       "targets": [
         {
-          "expr": "max(DCGM_FI_DEV_FB_USED{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max((DCGM_FI_DEV_FB_USED_BYTES{exported_pod=~\"tdarr-node-.*\"} / 1048576))",
           "refId": "A",
           "legendFormat": "Used",
           "datasource": {
@@ -1918,7 +1918,7 @@
           }
         },
         {
-          "expr": "max(DCGM_FI_DEV_FB_USED{exported_pod=~\"tdarr-node-.*\"}) + max(DCGM_FI_DEV_FB_FREE{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max((DCGM_FI_DEV_FB_USED_BYTES{exported_pod=~\"tdarr-node-.*\"} / 1048576)) + max((DCGM_FI_DEV_FB_FREE_BYTES{exported_pod=~\"tdarr-node-.*\"} / 1048576))",
           "refId": "B",
           "legendFormat": "Total",
           "datasource": {
@@ -1988,7 +1988,7 @@
       },
       "targets": [
         {
-          "expr": "max(DCGM_FI_DEV_GPU_TEMP{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max(DCGM_FI_DEV_GPU_TEMP_CELSIUS{exported_pod=~\"tdarr-node-.*\"})",
           "refId": "A",
           "legendFormat": "Temp",
           "datasource": {
@@ -2057,7 +2057,7 @@
       },
       "targets": [
         {
-          "expr": "max(DCGM_FI_DEV_POWER_USAGE{exported_pod=~\"tdarr-node-.*\"})",
+          "expr": "max(DCGM_FI_DEV_BOARD_POWER_WATTS{exported_pod=~\"tdarr-node-.*\"})",
           "refId": "A",
           "legendFormat": "Power",
           "datasource": {

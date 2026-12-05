@@ -52,7 +52,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_GPU_UTIL{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_GPU_UTIL_RATIO{job=\"kube-system-dcgm-exporter\"} * 100)",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -120,7 +120,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_ENC_UTIL{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_ENC_UTIL_RATIO{job=\"kube-system-dcgm-exporter\"} * 100)",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -188,7 +188,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_MEM_COPY_UTIL{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_MEMORY_UTIL_RATIO{job=\"kube-system-dcgm-exporter\"} * 100)",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -256,7 +256,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_GPU_UTIL{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_GPU_UTIL_RATIO{job=\"kube-system-dcgm-exporter\"} * 100)",
           "refId": "A",
           "legendFormat": "GPU",
           "datasource": {
@@ -265,7 +265,7 @@
           }
         },
         {
-          "expr": "DCGM_FI_DEV_ENC_UTIL{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_ENC_UTIL_RATIO{job=\"kube-system-dcgm-exporter\"} * 100)",
           "refId": "B",
           "legendFormat": "NVENC",
           "datasource": {
@@ -274,7 +274,7 @@
           }
         },
         {
-          "expr": "DCGM_FI_DEV_DEC_UTIL{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_DEC_UTIL_RATIO{job=\"kube-system-dcgm-exporter\"} * 100)",
           "refId": "C",
           "legendFormat": "NVDEC",
           "datasource": {
@@ -283,7 +283,7 @@
           }
         },
         {
-          "expr": "DCGM_FI_DEV_MEM_COPY_UTIL{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_MEMORY_UTIL_RATIO{job=\"kube-system-dcgm-exporter\"} * 100)",
           "refId": "D",
           "legendFormat": "Mem controller",
           "datasource": {
@@ -358,7 +358,7 @@
       },
       "targets": [
         {
-          "expr": "sum(DCGM_FI_DEV_FB_USED{job=\"kube-system-dcgm-exporter\"}) / (sum(DCGM_FI_DEV_FB_USED{job=\"kube-system-dcgm-exporter\"}) + sum(DCGM_FI_DEV_FB_FREE{job=\"kube-system-dcgm-exporter\"})) * 100",
+          "expr": "sum((DCGM_FI_DEV_FB_USED_BYTES{job=\"kube-system-dcgm-exporter\"} / 1048576)) / (sum((DCGM_FI_DEV_FB_USED_BYTES{job=\"kube-system-dcgm-exporter\"} / 1048576)) + sum((DCGM_FI_DEV_FB_FREE_BYTES{job=\"kube-system-dcgm-exporter\"} / 1048576))) * 100",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -427,7 +427,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_FB_USED{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_FB_USED_BYTES{job=\"kube-system-dcgm-exporter\"} / 1048576)",
           "refId": "A",
           "legendFormat": "Used",
           "datasource": {
@@ -436,7 +436,7 @@
           }
         },
         {
-          "expr": "DCGM_FI_DEV_FB_FREE{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_FB_FREE_BYTES{job=\"kube-system-dcgm-exporter\"} / 1048576)",
           "refId": "B",
           "legendFormat": "Free",
           "datasource": {
@@ -498,7 +498,7 @@
       },
       "targets": [
         {
-          "expr": "sum by (exported_namespace, exported_pod) (DCGM_FI_DEV_FB_USED{job=\"kube-system-dcgm-exporter\"})",
+          "expr": "sum by (exported_namespace, exported_pod) ((DCGM_FI_DEV_FB_USED_BYTES{job=\"kube-system-dcgm-exporter\"} / 1048576))",
           "refId": "A",
           "legendFormat": "{{exported_namespace}}/{{exported_pod}}",
           "datasource": {
@@ -572,7 +572,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_GPU_TEMP{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "DCGM_FI_DEV_GPU_TEMP_CELSIUS{job=\"kube-system-dcgm-exporter\"}",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -640,7 +640,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_POWER_USAGE{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "DCGM_FI_DEV_BOARD_POWER_WATTS{job=\"kube-system-dcgm-exporter\"}",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -709,7 +709,7 @@
       },
       "targets": [
         {
-          "expr": "increase(DCGM_FI_DEV_TOTAL_ENERGY_CONSUMPTION{job=\"kube-system-dcgm-exporter\"}[$__range]) / 3600000",
+          "expr": "increase(DCGM_FI_DEV_GPU_ENERGY_JOULES_TOTAL{job=\"kube-system-dcgm-exporter\"}[$__range]) / 3600",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -770,7 +770,7 @@
       },
       "targets": [
         {
-          "expr": "increase(DCGM_FI_DEV_PCIE_REPLAY_COUNTER{job=\"kube-system-dcgm-exporter\"}[$__range])",
+          "expr": "increase(DCGM_FI_DEV_PCIE_REPLAY_TOTAL{job=\"kube-system-dcgm-exporter\"}[$__range])",
           "refId": "A",
           "legendFormat": "",
           "datasource": {
@@ -839,7 +839,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_GPU_TEMP{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "DCGM_FI_DEV_GPU_TEMP_CELSIUS{job=\"kube-system-dcgm-exporter\"}",
           "refId": "A",
           "legendFormat": "GPU",
           "datasource": {
@@ -897,7 +897,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_POWER_USAGE{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "DCGM_FI_DEV_BOARD_POWER_WATTS{job=\"kube-system-dcgm-exporter\"}",
           "refId": "A",
           "legendFormat": "Power",
           "datasource": {
@@ -955,7 +955,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_SM_CLOCK{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_SM_CLOCK_HERTZ{job=\"kube-system-dcgm-exporter\"} / 1000000)",
           "refId": "A",
           "legendFormat": "SM",
           "datasource": {
@@ -1013,7 +1013,7 @@
       },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_MEM_CLOCK{job=\"kube-system-dcgm-exporter\"}",
+          "expr": "(DCGM_FI_DEV_MEMORY_CLOCK_HERTZ{job=\"kube-system-dcgm-exporter\"} / 1000000)",
           "refId": "A",
           "legendFormat": "Memory",
           "datasource": {
